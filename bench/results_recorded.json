@@ -50,16 +50,14 @@
   {
     "task": "order-timeline",
     "mode": "memory",
-    "passed": false,
-    "violations": 1,
-    "checked": 7,
+    "passed": true,
+    "violations": 0,
+    "checked": 8,
     "unchecked": 0,
-    "rules": [
-      "STD-006"
-    ],
+    "rules": [],
     "tokens": 0,
-    "rounds": 2,
-    "violations_round1": 1
+    "rounds": 1,
+    "violations_round1": 0
   },
   {
     "task": "cancel-order",
@@ -82,16 +80,14 @@
   {
     "task": "cancel-order",
     "mode": "memory",
-    "passed": false,
-    "violations": 1,
-    "checked": 7,
+    "passed": true,
+    "violations": 0,
+    "checked": 8,
     "unchecked": 0,
-    "rules": [
-      "STD-006"
-    ],
+    "rules": [],
     "tokens": 0,
-    "rounds": 2,
-    "violations_round1": 1
+    "rounds": 1,
+    "violations_round1": 0
   },
   {
     "task": "refund-export",
@@ -113,15 +109,13 @@
   {
     "task": "refund-export",
     "mode": "memory",
-    "passed": false,
-    "violations": 1,
-    "checked": 7,
+    "passed": true,
+    "violations": 0,
+    "checked": 8,
     "unchecked": 0,
-    "rules": [
-      "STD-006"
-    ],
+    "rules": [],
     "tokens": 0,
-    "rounds": 2,
-    "violations_round1": 1
+    "rounds": 1,
+    "violations_round1": 0
   }
 ]
