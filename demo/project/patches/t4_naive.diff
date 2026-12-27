@@ -1,0 +1,15 @@
+diff --git a/app/handlers/export.py b/app/handlers/export.py
+new file mode 100644
+--- /dev/null
++++ b/app/handlers/export.py
+@@ -0,0 +1,12 @@
++"""CSV export of refunds for the finance team."""
++import sqlite3
++
++
++def export_refunds(conn):
++    rows = conn.execute("SELECT order_id, amount_cents FROM refunds").fetchall()
++    lines = ["order_id,amount"]
++    for order_id, cents in rows:
++        lines.append(f"{order_id},{cents / 100:.2f}")
++    return "\n".join(lines)

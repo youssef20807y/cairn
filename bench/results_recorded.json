@@ -1,0 +1,127 @@
+[
+  {
+    "task": "split-refund",
+    "mode": "baseline",
+    "passed": false,
+    "violations": 6,
+    "checked": 8,
+    "unchecked": 0,
+    "rules": [
+      "ADR-001",
+      "INC-2026-12-02",
+      "STD-001",
+      "STD-002",
+      "STD-003",
+      "STD-004"
+    ],
+    "tokens": 0,
+    "rounds": 2,
+    "violations_round1": 6
+  },
+  {
+    "task": "split-refund",
+    "mode": "memory",
+    "passed": true,
+    "violations": 0,
+    "checked": 8,
+    "unchecked": 0,
+    "rules": [],
+    "tokens": 0,
+    "rounds": 1,
+    "violations_round1": 0
+  },
+  {
+    "task": "order-timeline",
+    "mode": "baseline",
+    "passed": false,
+    "violations": 4,
+    "checked": 8,
+    "unchecked": 0,
+    "rules": [
+      "ADR-001",
+      "STD-001",
+      "STD-002",
+      "STD-005"
+    ],
+    "tokens": 0,
+    "rounds": 2,
+    "violations_round1": 4
+  },
+  {
+    "task": "order-timeline",
+    "mode": "memory",
+    "passed": false,
+    "violations": 1,
+    "checked": 7,
+    "unchecked": 0,
+    "rules": [
+      "STD-006"
+    ],
+    "tokens": 0,
+    "rounds": 2,
+    "violations_round1": 1
+  },
+  {
+    "task": "cancel-order",
+    "mode": "baseline",
+    "passed": false,
+    "violations": 5,
+    "checked": 8,
+    "unchecked": 0,
+    "rules": [
+      "ADR-001",
+      "INC-2026-12-02",
+      "STD-001",
+      "STD-002",
+      "STD-004"
+    ],
+    "tokens": 0,
+    "rounds": 2,
+    "violations_round1": 5
+  },
+  {
+    "task": "cancel-order",
+    "mode": "memory",
+    "passed": false,
+    "violations": 1,
+    "checked": 7,
+    "unchecked": 0,
+    "rules": [
+      "STD-006"
+    ],
+    "tokens": 0,
+    "rounds": 2,
+    "violations_round1": 1
+  },
+  {
+    "task": "refund-export",
+    "mode": "baseline",
+    "passed": false,
+    "violations": 4,
+    "checked": 8,
+    "unchecked": 0,
+    "rules": [
+      "ADR-001",
+      "INC-2026-12-02",
+      "STD-002",
+      "STD-003"
+    ],
+    "tokens": 0,
+    "rounds": 2,
+    "violations_round1": 4
+  },
+  {
+    "task": "refund-export",
+    "mode": "memory",
+    "passed": false,
+    "violations": 1,
+    "checked": 7,
+    "unchecked": 0,
+    "rules": [
+      "STD-006"
+    ],
+    "tokens": 0,
+    "rounds": 2,
+    "violations_round1": 1
+  }
+]

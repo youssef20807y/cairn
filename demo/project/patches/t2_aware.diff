@@ -1,0 +1,36 @@
+diff --git a/app/handlers/timeline.py b/app/handlers/timeline.py
+new file mode 100644
+--- /dev/null
++++ b/app/handlers/timeline.py
+@@ -0,0 +1,16 @@
++"""Order timeline endpoint: events as stored, in UTC."""
++from datetime import timezone
++
++from app.errors import ApiError
++from app.repo import OrderRepo
++
++
++def get_timeline(repo: OrderRepo, order_id: str) -> dict:
++    events = repo.events_for(order_id)
++    if not events:
++        raise ApiError("no_events", f"order {order_id} has no recorded events", status=404)
++    return {
++        "order_id": order_id,
++        "events": [
++            {"kind": e["kind"], "at": e["at"].astimezone(timezone.utc).isoformat()}
++            for e in events
++        ],
++    }
+diff --git a/app/repo.py b/app/repo.py
+--- a/app/repo.py
++++ b/app/repo.py
+@@ -44,3 +44,12 @@ class OrderRepo:
+         ).fetchone()
+         return None if row is None else {"order_id": row[0], "refunded_cents": row[1]}
++
++    def events_for(self, order_id: str) -> list[dict]:
++        rows = self.conn.execute(
++            "SELECT kind, at FROM order_events WHERE order_id = ? ORDER BY at",
++            (order_id,),
++        ).fetchall()
++        return [{"kind": row[0], "at": row[1]} for row in rows]

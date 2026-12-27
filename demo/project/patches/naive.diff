@@ -1,0 +1,21 @@
+diff --git a/app/handlers/split_refund.py b/app/handlers/split_refund.py
+new file mode 100644
+--- /dev/null
++++ b/app/handlers/split_refund.py
+@@ -0,0 +1,18 @@
++"""Split an order's refund across its line items."""
++import sqlite3
++
++
++def split_refund(conn, order_id, parts):
++    row = conn.execute("SELECT total_cents, refunded_cents FROM orders WHERE id = ?", (order_id,)).fetchone()
++    if row is None:
++        raise ValueError("order not found")
++    remaining = row[0] - row[1]
++    share = round(remaining / parts, 2)
++    out = []
++    for i in range(parts):
++        conn.execute("INSERT INTO refunds (order_id, amount_cents) VALUES (?, ?)", (order_id, share))
++        out.append({"part": i, "amount": share})
++    conn.commit()
++    return {"order_id": order_id, "refunds": out}

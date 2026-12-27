@@ -1,0 +1,32 @@
+[
+  {
+    "task": "split-refund",
+    "mode": "baseline",
+    "passed": false,
+    "violations": 7,
+    "checked": 1,
+    "unchecked": 0,
+    "rules": [
+      "ADR-001",
+      "INC-2026-12-02",
+      "STD-001",
+      "STD-002",
+      "STD-003",
+      "STD-004",
+      "STD-006"
+    ],
+    "tokens": 3091,
+    "rounds": 2
+  },
+  {
+    "task": "split-refund",
+    "mode": "memory",
+    "passed": true,
+    "violations": 0,
+    "checked": 8,
+    "unchecked": 0,
+    "rules": [],
+    "tokens": 2642,
+    "rounds": 1
+  }
+]

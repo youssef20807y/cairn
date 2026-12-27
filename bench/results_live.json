@@ -1,0 +1,28 @@
+[
+  {
+    "task": "split-refund",
+    "mode": "baseline",
+    "passed": true,
+    "violations": 0,
+    "checked": 1,
+    "unchecked": 0,
+    "rules": [],
+    "tokens": 2185,
+    "rounds": 1
+  },
+  {
+    "task": "split-refund",
+    "mode": "memory",
+    "passed": false,
+    "violations": 3,
+    "checked": 7,
+    "unchecked": 0,
+    "rules": [
+      "ADR-001",
+      "STD-002",
+      "STD-005"
+    ],
+    "tokens": 5290,
+    "rounds": 2
+  }
+]

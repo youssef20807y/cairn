@@ -1,0 +1,41 @@
+diff --git a/app/handlers/cancel.py b/app/handlers/cancel.py
+new file mode 100644
+--- /dev/null
++++ b/app/handlers/cancel.py
+@@ -0,0 +1,22 @@
++"""Cancel an order and refund the remaining balance, once."""
++from app.errors import ApiError
++from app.repo import OrderRepo
++
++
++def cancel_order(repo: OrderRepo, order_id: str, idempotency_key: str) -> dict:
++    if not idempotency_key:
++        raise ApiError("idempotency_key_required", "Idempotency-Key header is required")
++    existing = repo.refund_by_key(idempotency_key)
++    if existing is not None:
++        return existing
++    order = repo.get(order_id)
++    if order["status"] == "cancelled":
++        raise ApiError("already_cancelled", "this order is already cancelled", status=409)
++    remaining = order["total_cents"] - order["refunded_cents"]
++    if remaining <= 0:
++        raise ApiError("nothing_to_refund", "this order has no refundable balance left")
++    repo.cancel_and_refund(order_id, remaining, idempotency_key)
++    return {"order_id": order_id, "refunded_cents": remaining}
+diff --git a/app/repo.py b/app/repo.py
+--- a/app/repo.py
++++ b/app/repo.py
+@@ -44,3 +44,13 @@ class OrderRepo:
+         ).fetchone()
+         return None if row is None else {"order_id": row[0], "refunded_cents": row[1]}
++
++    def cancel_and_refund(self, order_id: str, amount_cents: int, idempotency_key: str) -> None:
++        self.conn.execute(
++            "UPDATE orders SET status = 'cancelled', refunded_cents = refunded_cents + ? WHERE id = ?",
++            (amount_cents, order_id),
++        )
++        self.conn.execute(
++            "INSERT INTO refunds (order_id, amount_cents, idempotency_key) VALUES (?, ?, ?)",
++            (order_id, amount_cents, idempotency_key),
++        )
++        self.conn.commit()

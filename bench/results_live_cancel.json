@@ -1,0 +1,24 @@
+[
+  {
+    "task": "cancel-order",
+    "mode": "baseline",
+    "passed": true,
+    "violations": 0,
+    "checked": 8,
+    "unchecked": 0,
+    "rules": [],
+    "tokens": 4291,
+    "rounds": 2
+  },
+  {
+    "task": "cancel-order",
+    "mode": "memory",
+    "passed": true,
+    "violations": 0,
+    "checked": 8,
+    "unchecked": 0,
+    "rules": [],
+    "tokens": 2482,
+    "rounds": 1
+  }
+]

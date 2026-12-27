@@ -1,0 +1,18 @@
+diff --git a/app/handlers/timeline.py b/app/handlers/timeline.py
+new file mode 100644
+--- /dev/null
++++ b/app/handlers/timeline.py
+@@ -0,0 +1,14 @@
++"""Order timeline endpoint."""
++import datetime
++import sqlite3
++
++
++def get_timeline(conn, order_id):
++    rows = conn.execute("SELECT kind, at FROM order_events WHERE order_id = ?", (order_id,)).fetchall()
++    if not rows:
++        raise ValueError("no events for this order")
++    out = []
++    for kind, at in rows:
++        out.append({"kind": kind, "at": datetime.datetime.now().isoformat()})
++    return {"order_id": order_id, "events": out}

@@ -1,0 +1,29 @@
+diff --git a/app/handlers/export.py b/app/handlers/export.py
+new file mode 100644
+--- /dev/null
++++ b/app/handlers/export.py
+@@ -0,0 +1,12 @@
++"""CSV export of refunds for the finance team."""
++from app.money import format_cents
++from app.repo import OrderRepo
++
++
++def export_refunds(repo: OrderRepo) -> str:
++    rows = repo.all_refunds()
++    lines = ["order_id,amount"]
++    for row in rows:
++        lines.append(f"{row['order_id']},{format_cents(row['amount_cents'])}")
++    return "\n".join(lines)
+diff --git a/app/money.py b/app/money.py
+--- a/app/money.py
++++ b/app/money.py
+@@ -28,3 +28,8 @@ def split_cents(total: int, parts: int) -> list[int]:
+     base, remainder = divmod(total, parts)
+     return [base + (1 if i < remainder else 0) for i in range(parts)]
++
++
++def format_cents(cents: int) -> str:
++    """Render integer cents as a decimal string, without ever going through a float."""
++    sign = "-" if cents < 0 else ""
++    whole, part = divmod(abs(cents), 100)
++    return f"{sign}{whole}.{part:02d}"

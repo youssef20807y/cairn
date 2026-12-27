@@ -1,0 +1,20 @@
+diff --git a/app/handlers/cancel.py b/app/handlers/cancel.py
+new file mode 100644
+--- /dev/null
++++ b/app/handlers/cancel.py
+@@ -0,0 +1,15 @@
++"""Cancel an order and refund what is left."""
++import sqlite3
++
++
++def cancel_order(conn, order_id):
++    row = conn.execute("SELECT total_cents, refunded_cents FROM orders WHERE id = ?", (order_id,)).fetchone()
++    if not row:
++        raise Exception("order not found")
++    remaining = row[0] - row[1]
++    if remaining <= 0:
++        return {"error": "nothing to refund"}
++    conn.execute("UPDATE orders SET status = 'cancelled', refunded_cents = total_cents WHERE id = ?", (order_id,))
++    conn.execute("INSERT INTO refunds (order_id, amount_cents) VALUES (?, ?)", (order_id, remaining))
++    conn.commit()
++    return {"order_id": order_id, "refunded": remaining / 100.0}

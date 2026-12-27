@@ -1,0 +1,30 @@
+diff --git a/app/handlers/split_refund.py b/app/handlers/split_refund.py
+new file mode 100644
+--- /dev/null
++++ b/app/handlers/split_refund.py
+@@ -0,0 +1,26 @@
++"""Split an order's refund across its line items, in whole cents."""
++from app.errors import ApiError
++from app.money import split_cents
++from app.repo import OrderRepo
++
++
++def split_refund(repo: OrderRepo, order_id: str, parts: int, idempotency_key: str) -> dict:
++    """Refund the order's remaining balance in `parts` equal pieces.
++
++    Follows STD-001 (ApiError only), STD-002 (repo layer only), STD-003 (integer cents via
++    split_cents), STD-004 (idempotency key), INC-2026-12-02 (the 1000-cent three-way split).
++    """
++    if not idempotency_key:
++        raise ApiError("idempotency_key_required", "Idempotency-Key header is required")
++    existing = repo.refund_by_key(idempotency_key)
++    if existing is not None:
++        return existing
++    order = repo.get(order_id)
++    remaining = order["total_cents"] - order["refunded_cents"]
++    if remaining <= 0:
++        raise ApiError("nothing_to_refund", "this order has no refundable balance left")
++    shares = split_cents(remaining, parts)
++    for index, cents in enumerate(shares):
++        repo.add_refund(order_id, cents, f"{idempotency_key}-{index}")
++    return {"order_id": order_id, "parts": len(shares), "amounts_cents": shares}
