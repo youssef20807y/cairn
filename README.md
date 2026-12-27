@@ -77,8 +77,21 @@ meko agent connect claude    # or codex, cursor, opencode, kiro
 ```
 
 Then the agent gets the brief and the verdict through the same tools Cairn uses. Cairn never needs
-the agent's vendor: it needs the agent to read `cairn brief` before it works and to name the rules it
+the agent's vendor: it needs the agent to read the brief before it works and to name the rules it
 followed when it finishes.
+
+Cairn also ships its own MCP server, so an agent can call Cairn as a tool instead of a shell command:
+
+```bash
+claude mcp add cairn -- python3 -m cairn mcp --root /path/to/project
+```
+
+```json
+{"mcpServers": {"cairn": {"command": "python3", "args": ["-m", "cairn", "mcp", "--root", "/path/to/project"]}}}
+```
+
+It exposes `cairn_brief`, `cairn_check`, `cairn_remember` and `cairn_rules` over stdio. Two different
+agents, one Meko datapack, the same rules.
 
 ### Model layer (optional)
 

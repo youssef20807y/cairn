@@ -153,6 +153,11 @@ def cmd_status(args) -> int:
     return 0
 
 
+def cmd_mcp(args) -> int:
+    from .mcpserver import serve
+    return serve(Path(args.root).resolve())
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="cairn", description="Project memory every coding agent shares.")
     p.add_argument("--root", default=".", help="project root (default: .)")
@@ -204,6 +209,9 @@ def build_parser() -> argparse.ArgumentParser:
     s = sub.add_parser("promote", help="promote private memories into collective memory")
     s.add_argument("--ids", required=True)
     s.set_defaults(func=cmd_promote)
+
+    s = sub.add_parser("mcp", help="run an MCP server over stdio so coding agents can call Cairn")
+    s.set_defaults(func=cmd_mcp)
 
     s = sub.add_parser("status", help="connection status")
     s.set_defaults(func=cmd_status)
