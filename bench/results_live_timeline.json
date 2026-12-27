@@ -1,0 +1,32 @@
+[
+  {
+    "task": "order-timeline",
+    "mode": "baseline",
+    "passed": false,
+    "violations": 2,
+    "checked": 8,
+    "unchecked": 0,
+    "rules": [
+      "STD-002",
+      "STD-004"
+    ],
+    "tokens": 2364,
+    "rounds": 2,
+    "violations_round1": 1
+  },
+  {
+    "task": "order-timeline",
+    "mode": "memory",
+    "passed": false,
+    "violations": 2,
+    "checked": 8,
+    "unchecked": 0,
+    "rules": [
+      "ADR-001",
+      "STD-002"
+    ],
+    "tokens": 4688,
+    "rounds": 2,
+    "violations_round1": 1
+  }
+]
